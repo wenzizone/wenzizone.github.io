@@ -57,6 +57,7 @@ categories: Devops
 | 4 | 多集群多区域：list generator 怎么表达 | generator 种类对比 | 一个 appset 覆盖多个集群；为什么用 list 而不是 cluster/matrix |
 | 5 | 发布流水线：Argo Workflows 自动提 PR 改 image.tag | Argo Events / Workflows 简介；Image Updater 是什么 | 通用部署模板全流程；mapping 文件；沿用 Jenkins 流式结构又兼顾 GitOps：推式流水线与拉式 GitOps 的折中（对比 Image Updater） |
 | 6 | 同步策略：prune / selfHeal 到底是什么 | automated / prune / selfHeal 各自含义，三者关系 | 实际案例：selfHeal 与 HPA 的冲突（ignoreDifferences）、prune 的两面、入口 Application 的配置效果、升级窗口临时关 prune；不追究本环境为何这样设置 |
+| 6 后（新增，编号待调整） | 同步顺序：Sync Waves、Hooks 与应用依赖 | phase、wave、健康状态与最小示例 | 结合基础组件和 App-of-Apps 场景，讲清 Application 内排序、跨 Application 依赖边界和排障；详见 6.10 |
 | 7 | Secret：External Secrets + Vault | Secret 不进 Git 的几种方案对比 | ExternalSecret 写法；ClusterSecretStore；10s 刷新的取舍 |
 | 8 | Argo Rollouts：workloadRef + 金丝雀 | 金丝雀 vs 蓝绿 | chart 里 canary 开关；Gateway API 流量切分；什么样的服务适合上金丝雀 |
 | 9 | AppProject 与权限划分 | Project / RBAC 概念 | 怎么按业务线 × 环境划分 Project 与 RBAC；SSO 按团队映射角色（见 7.6） |
@@ -181,6 +182,32 @@ categories: Devops
 
 - 仓库里有 2 个 change：给 inference-web 做专属 Karpenter 节点池（解决 CPU:内存比例与共享池不匹配的装箱浪费）；抽象 NodePool / OCINodeClass 的共享模板与字段分组规范。
 - 可以讲“用 spec 驱动基础设施变更”如何与 GitOps 配合。
+
+### 6.10 新增文章：同步顺序与应用依赖（建议排在第 6 篇之后）
+
+**参考与后续外链**：
+
+- [ArgoCD Sync Waves (Create Resources in specific order)](https://skills.devopscube.com/argocd-sync-waves/)：用前后端、数据库迁移和冒烟测试说明 Sync Waves 与 Hooks。作为写作参考，文章发布时可放进延伸阅读并注明来源。
+- [Argo CD 官方文档：Sync Phases and Waves](https://argo-cd.readthedocs.io/en/stable/user-guide/sync-waves/)：机制和版本差异以官方说明为准。
+- [Argo CD 官方文档：Resource Hooks](https://argo-cd.readthedocs.io/en/stable/user-guide/resource_hooks/)：核对 Hook 生命周期、清理策略及选择性同步的行为。
+
+**建议标题**：《Argo CD 同步顺序怎么控制？Sync Waves、Hooks 与应用依赖》
+
+**定位**：承接第 6 篇的 automated / prune / selfHeal，从“是否自动同步及如何纠偏”转到“一次同步中资源和任务如何排序”。在第 2 篇 App-of-Apps 预告应用依赖问题，Secret、Rollouts 等相关篇章按需链接回本文。新增篇章插入后统一调整编号和总结篇的交叉引用。
+
+**建议结构**：
+
+1. 从资源之间有依赖、部署顺序不符合预期的场景切入，说明为什么仅把资源放进 Git 不等于声明了依赖关系。
+2. 先讲同一个 Application 内的 Sync Waves：注解、默认 wave 0、负数、排序和健康状态；配一个可独立理解的最小示意。
+3. 再讲 Hooks 与 Waves：用 PreSync 准备任务、Sync 应用资源、PostSync 验证，说明先按 phase、再按 wave 排序。数据库迁移仅作为示意，补充幂等、失败恢复及新旧版本兼容的考虑。
+4. 结合基础组件与使用方、App-of-Apps 和 ApplicationSet 场景讨论跨 Application 依赖：不要把单个 Application 内的 wave 写成全局依赖保证；分别核实控制对象、子应用健康状态以及对应版本的具体行为。
+5. 给出推荐做法和排障思路：哪些依赖适合使用 wave、前一波不健康如何排查，以及什么时候应该考虑其他编排手段。
+
+**写作注意**：
+
+- 区分手动选择部分资源进行同步与 `ApplyOutOfSyncOnly`；Hooks 在选择性同步操作中不运行，`ApplyOutOfSyncOnly` 的具体行为需对照所用版本的官方文档核实。
+- 不把资源 Healthy 等同于业务链路完全可用；跨 Application 的就绪判断要明确适用条件。
+- 优先选已实现或其他渠道已跑通的案例；示意案例明确标注，不虚构本环境的操作记录。发布前核对示例和敏感信息。
 
 ## 7. 素材库 B：chart 仓库（已脱敏）
 
