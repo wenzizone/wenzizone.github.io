@@ -3,7 +3,7 @@
 ## Source: https://github.com/hexojs/hexo/
 
 # Site
-title: 蚊子技术站
+title: 蚊子空间站
 subtitle: ''
 description: '技术学习分享，主要围绕devops等相关技术。'
 keywords: ["devops", "kubernetes", "Golang", "Python", "Ansible", "Terraform", "CI/CD", "Jenkins"]
