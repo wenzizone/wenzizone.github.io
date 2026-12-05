@@ -1,0 +1,4 @@
+/* Preserve the natural height of Mermaid diagrams inside the article. */
+.mermaid-wrap > svg {
+  height: auto;
+}
