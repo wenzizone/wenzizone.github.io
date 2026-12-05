@@ -92,15 +92,6 @@
   </url>
   
   <url>
-    <loc>https://www.wenzizone.com/202311/manage-python-virtual-environment-with-pyenv-virtualenv</loc>
-    
-    <lastmod>2026-07-28</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://www.wenzizone.com/202607/migrate-oke-flannel-to-cilium-with-argocd</loc>
     
     <lastmod>2026-07-28</lastmod>
@@ -110,7 +101,7 @@
   </url>
   
   <url>
-    <loc>https://www.wenzizone.com/202311/install-pyenv-on-mac</loc>
+    <loc>https://www.wenzizone.com/202311/manage-python-virtual-environment-with-pyenv-virtualenv</loc>
     
     <lastmod>2026-07-28</lastmod>
     
@@ -120,6 +111,15 @@
   
   <url>
     <loc>https://www.wenzizone.com/202312/introduction-of-IaC</loc>
+    
+    <lastmod>2026-07-28</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://www.wenzizone.com/202311/install-pyenv-on-mac</loc>
     
     <lastmod>2026-07-28</lastmod>
     
@@ -155,7 +155,7 @@
   </url>
   
   <url>
-    <loc>https://www.wenzizone.com/202505/build-multiple-platform-docker-image-on-mac-m2</loc>
+    <loc>https://www.wenzizone.com/202310/access-github-with-proxy</loc>
     
     <lastmod>2026-07-28</lastmod>
     
@@ -164,7 +164,7 @@
   </url>
   
   <url>
-    <loc>https://www.wenzizone.com/202310/access-github-with-proxy</loc>
+    <loc>https://www.wenzizone.com/202505/build-multiple-platform-docker-image-on-mac-m2</loc>
     
     <lastmod>2026-07-28</lastmod>
     
@@ -182,7 +182,7 @@
   </url>
   
   <url>
-    <loc>https://www.wenzizone.com/categories/index.html</loc>
+    <loc>https://www.wenzizone.com/about/index.html</loc>
     
     <lastmod>2026-07-21</lastmod>
     
@@ -191,7 +191,7 @@
   </url>
   
   <url>
-    <loc>https://www.wenzizone.com/about/index.html</loc>
+    <loc>https://www.wenzizone.com/categories/index.html</loc>
     
     <lastmod>2026-07-21</lastmod>
     

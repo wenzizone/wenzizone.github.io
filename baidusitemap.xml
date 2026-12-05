@@ -41,19 +41,19 @@
     <lastmod>2026-07-28</lastmod>
   </url>
   <url>
-    <loc>https://www.wenzizone.com/202311/manage-python-virtual-environment-with-pyenv-virtualenv.html</loc>
-    <lastmod>2026-07-28</lastmod>
-  </url>
-  <url>
     <loc>https://www.wenzizone.com/202607/migrate-oke-flannel-to-cilium-with-argocd.html</loc>
     <lastmod>2026-07-28</lastmod>
   </url>
   <url>
-    <loc>https://www.wenzizone.com/202311/install-pyenv-on-mac.html</loc>
+    <loc>https://www.wenzizone.com/202311/manage-python-virtual-environment-with-pyenv-virtualenv.html</loc>
     <lastmod>2026-07-28</lastmod>
   </url>
   <url>
     <loc>https://www.wenzizone.com/202312/introduction-of-IaC.html</loc>
+    <lastmod>2026-07-28</lastmod>
+  </url>
+  <url>
+    <loc>https://www.wenzizone.com/202311/install-pyenv-on-mac.html</loc>
     <lastmod>2026-07-28</lastmod>
   </url>
   <url>
@@ -69,11 +69,11 @@
     <lastmod>2026-07-28</lastmod>
   </url>
   <url>
-    <loc>https://www.wenzizone.com/202505/build-multiple-platform-docker-image-on-mac-m2.html</loc>
+    <loc>https://www.wenzizone.com/202310/access-github-with-proxy.html</loc>
     <lastmod>2026-07-28</lastmod>
   </url>
   <url>
-    <loc>https://www.wenzizone.com/202310/access-github-with-proxy.html</loc>
+    <loc>https://www.wenzizone.com/202505/build-multiple-platform-docker-image-on-mac-m2.html</loc>
     <lastmod>2026-07-28</lastmod>
   </url>
 </urlset> 
