@@ -2,3 +2,16 @@
 .mermaid-wrap > svg {
   height: auto;
 }
+
+/* Keep the local diagram visible until Mermaid renders its SVG. */
+.mermaid-wrap:has(> svg) + .mermaid-fallback,
+.mermaid-wrap:has(+ .mermaid-fallback) > .mermaid-error {
+  display: none;
+}
+
+.mermaid-fallback img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
