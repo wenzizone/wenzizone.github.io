@@ -183,3 +183,59 @@ uci commit dhcp; uci commit network
 原厂分区备份已经存在 Mac 上，留作以后恢复用。WireGuard 配置参考上一篇[16MB 闪存的老路由器，还能拿来做旁路由吗？](https://wenzizone.com/202612/hc5761-proton-bypass-router)，那篇讲的是 HC5761 上 Proton WireGuard 加智能分流的完整配置，这台 A 的思路一样。
 
 这里有个小Tips分享给大家。所有可以在UI[浏览器]中执行的操作都可以交给Mumu哟。
+
+## 附录
+
+### 附录 A：Hiwifi ssh launcher 脚本
+
+```python
+#!/usr/bin/env python3
+# Local reimplementation of wenzizone/hiwifi-ssh-launcher logic (main.go)
+import base64, hashlib, hmac, json, sys, time, urllib.request, urllib.parse
+
+addr = sys.argv[1] if len(sys.argv) > 1 else "192.168.199.1"
+
+def get(path):
+    url = f"http://{addr}{path}".replace("+", "%2B")
+    try:
+        with urllib.request.urlopen(url, timeout=10) as r:
+            body = r.read().decode()
+    except urllib.error.HTTPError as e:
+        print("HTTP", e.code, e.read().decode(errors="replace")[:500])
+        raise
+    print("响应:", body[:500])
+    if "系统忙" in body:
+        raise RuntimeError("系统忙，请稍后重试")
+    d = json.loads(body)
+    def norm(o):
+        return {k.lower(): norm(v) for k, v in o.items()} if isinstance(o, dict) else o
+    return norm(d)
+
+for attempt in range(11):
+    try:
+        if attempt:
+            print(f"第{attempt}次重试"); time.sleep(10)
+        uuid = get("/cgi-bin/turbo/proxy/router_info")["data"]["uuid"]
+        print("UUID:", uuid)
+        local_token = get("/local-ssh/api?method=get")["data"]
+        print("local_token:", local_token)
+        parts = base64.b64decode(local_token).split(b",")
+        parts = [p.decode() for p in parts[:3]]
+        parts[2] = str(int(parts[2]) + 1)
+        msg = ",".join(parts[:3]).encode()
+        key = hashlib.sha1(uuid.encode()).digest()
+        cloud_token = base64.b64encode(hmac.new(key, msg, hashlib.sha1).digest()).decode()
+        print("cloud_token:", cloud_token)
+        data = get(f"/local-ssh/api?method=valid&data={urllib.parse.quote(cloud_token, safe='')}")["data"]
+        print(data)
+        if "Success: ssh port is " in data:
+            port = data.replace("Success: ssh port is ", "").strip()
+            print(f"\nSSH 已打开，端口 {port}，有效期5分钟，立刻连接：")
+            print(f"ssh -p {port} root@{addr}")
+            break
+    except Exception as e:
+        print("出错:", e)
+else:
+    print("失败，检查 IP 和路由器状态")
+```
+
