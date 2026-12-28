@@ -1,5 +1,6 @@
 ---
 title: 16MB 闪存的老路由器，还能拿来做旁路由吗？
+date: 2026-12-28
 tags: [openwrt, 极路由, hc5761, WireGuard, 旁路由]
 categories: Devops
 cover: /images/hc5761-proton-bypass-router/hc5761-proton-bypass-router.png
