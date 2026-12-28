@@ -6,7 +6,7 @@ categories: Devops
 tags: [openwrt, 极路由, HC5761A, 刷机]
 ---
 
-家里翻出来一台吃灰的极路由，本来想着刷个 OpenWrt 当备用旁路由。翻过来一看型号，HC5761A，带 A 的。
+家里翻出来一台吃灰的极路由，翻过来一看型号，HC5761A，带 A 的。你知道刷机有时是会上瘾的，所以。不犹豫，继续刷。
 
 这个 A 很关键。我之前那台 HC5761 是 MT7620A，这台 A 是 MT7628AN，芯片不一样，固件不能混刷，刷错就是砖。之前写过一篇[极路由hc5761刷openwrt](https://wenzizone.com/202401/flash-openwrt-hiwifi-hc5761)，那是给不带 A 的。这篇是 A 的实战记录，2026 年 12 月 13 号上午刚刷完，过程里踩的坑都记下来了。
 
@@ -17,11 +17,11 @@ tags: [openwrt, 极路由, HC5761A, 刷机]
 - `openwrt-23.05.5-ramips-mt76x8-hiwifi_hc5761a-squashfs-sysupgrade.bin`
 - SHA256：`110e123891c0b1990af2d2362cfbbd7225f149a302be1098e8fc6266a7424bb0`
 
-我当时还下了一个 initramfs，想着按老路子先刷临时系统再落盘。后来实际没用上，原因后面说。官方下载站当时 503，我是从中科大镜像下的，哈希对得上就行，来源不重要，哈希重要。
+我当时还下了一个 initramfs，想着按老路子先刷临时系统再落盘。后来实际没用上，原因后面说。官方下载站当时 503，我是从中科大镜像下的，哈希对得上就行，来源不重要。
 
 另外准备一根网线，刷机全程有线，别用 Wi-Fi。
 
-我把路由器恢复出厂、网线连好之后，让 MuMu 连进后台检查了一遍：型号 HC5761A，页脚系统版本 1.3.5.18462s，管理地址 192.168.199.1。初始密码是空的，以前设过密码的，管理密码一般和 Wi-Fi 密码相同。
+我把路由器恢复出厂、网线连好之后，让 MuMu[[Meta 出品的个人 AI 助理，叫 Muse](https://muse.ai)] 连进后台检查了一遍：型号 HC5761A，页脚系统版本 1.3.5.18462s，管理地址 192.168.199.1。初始密码是空的，以前设过密码的，管理密码一般和 Wi-Fi 密码相同。
 
 ## 原厂界面刷不了
 
@@ -55,6 +55,26 @@ ssh -oKexAlgorithms=+diffie-hellman-group14-sha1 -oHostKeyAlgorithms=+ssh-rsa -o
 ```
 
 密码是管理页密码。进去是 BusyBox v1.22.1，内核 3.10.49，2017 年的老系统了。
+```
+Warning: Permanently added '192.168.199.1' (RSA) to the list of known hosts.
+root@192.168.199.1's password:
+
+
+BusyBox v1.22.1 (2017-06-06 03:13:09 CST) built-in shell (ash)
+Enter 'help' for a list of built-in commands.
+
+***********************************************************
+              __  __  _              _   ____  _   TM
+             / / / / (_) _      __  (_) / __/ (_)
+            / /_/ / / / | | /| / / / / / /_  / /
+           / __  / / /  | |/ |/ / / / / __/ / /
+          /_/ /_/ /_/   |__/|__/ /_/ /_/   /_/
+                  http://www.hiwifi.com/
+***********************************************************
+root@Hiwifi:~#
+```
+
+python脚本我会放在文末尾。
 
 ## 先备份，再看分区
 
@@ -128,10 +148,12 @@ mtd -r write /tmp/firmware.bin firmware
 
 ![LuCI Status 总览](/images/flash-openwrt-hiwifi-hc5761a/001-status-overview.png)
 
-中间有个小插曲：Mac 的 Wi-Fi 和 USB 网卡同在 192.168.1.0/24 网段，到 .253 的流量默认走 Wi-Fi 出去，到不了 USB 网卡那头，一度连不上。加一条主机路由强制走 USB 网卡就好了：
+中间有个小插曲：直连刷机时，Mac 的 Wi-Fi 和 USB 网卡同时在 192.168.1.x 网段，Mac 分不清 .253 该走哪张卡，ping 一直超时。加主机路由试过，没生效。最后的解法是 USB 网卡只设手动 IP 192.168.1.100、不设网关和 DNS——设了网关会抢默认路由，整个网络就断了——然后绑网卡访问路由器：
 
 ```bash
-sudo route -n add -host 192.168.1.253 -interface en7
+sudo ping -b en7 -S 192.168.1.100 -c 3 192.168.1.253
+ssh -b 192.168.1.100 root@192.168.1.253
+scp -O -o BindAddress=192.168.1.100 firmware.bin root@192.168.1.253:/tmp/
 ```
 
 en7 换成你自己的网卡名。
@@ -140,7 +162,7 @@ en7 换成你自己的网卡名。
 
 刷完先把旁路由的基础配置做了：LAN 改成 192.168.1.253/24，网关和 DNS 指主路由 192.168.1.1，DHCP 关闭，两个 Wi-Fi 无线电禁用。
 
-这里有个坑我踩了：直连 Mac 的时候在 LuCI 里改网关，Save & Apply 后确认请求回不来，触发回滚等待，.253 直接失联，断电重启也不通。后来把路由器接入家庭网络才恢复，检查发现三项改动全回滚了，一个没生效。
+这里又踩了一个坑：直连 Mac 的时候在 LuCI 里改网关，Save & Apply 后确认请求回不来，触发回滚等待，.253 直接失联，断电重启也不通。后来把路由器接入家庭网络才恢复，检查发现三项改动全回滚了，一个没生效。
 
 最后是 SSH 进去用 UCI 改的，执行时 LAN 已经是 .253：
 
@@ -159,3 +181,5 @@ uci commit dhcp; uci commit network
 ![Wireless 两个无线电已禁用](/images/flash-openwrt-hiwifi-hc5761a/003-wireless.png)
 
 原厂分区备份已经存在 Mac 上，留作以后恢复用。WireGuard 配置参考上一篇[16MB 闪存的老路由器，还能拿来做旁路由吗？](https://wenzizone.com/202612/hc5761-proton-bypass-router)，那篇讲的是 HC5761 上 Proton WireGuard 加智能分流的完整配置，这台 A 的思路一样。
+
+这里有个小Tips分享给大家。所有可以在UI[浏览器]中执行的操作都可以交给Mumu哟。
