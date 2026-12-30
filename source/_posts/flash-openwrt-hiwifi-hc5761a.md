@@ -185,7 +185,7 @@ uci commit dhcp; uci commit network
 
 原厂分区备份已经存在 Mac 上，留作以后恢复用。WireGuard 配置参考上一篇[16MB 闪存的老路由器，还能拿来做旁路由吗？](https://wenzizone.com/202612/hc5761-proton-bypass-router)，那篇讲的是 HC5761 上 Proton WireGuard 加智能分流的完整配置，这台 A 的思路一样。
 
-<span style="color: #d32f2f;">这里有个小Tips分享给大家。所有可以在UI[浏览器]中执行的操作都可以交给Mumu哟。</span>
+<span style="color: #d32f2f;">这里有个小Tips分享给大家。所有可以在UI[浏览器]中执行的操作都可以交给MuMu哟。</span>
 
 ## 附录
 
