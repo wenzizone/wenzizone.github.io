@@ -1,7 +1,7 @@
 ---
 title: 极路由 HC5761A 刷 OpenWrt
 description: 记录极路由 HiWiFi HC5761A（MT7628AN）从原厂固件直刷 OpenWrt 23.05.5 的实测过程，涵盖 MTD 分区备份、固件校验、LuCI 验证，以及在 Mac 上排查双网卡同网段导致的旁路由访问问题。
-date: 2026-12-13
+date: 2026-12-30
 categories: Devops
 tags: [openwrt, 极路由, HC5761A, 刷机]
 cover: /images/flash-openwrt-hiwifi-hc5761a/router-firmware-guide-thumb.jpg
