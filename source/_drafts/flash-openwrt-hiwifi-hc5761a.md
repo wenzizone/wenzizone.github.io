@@ -4,11 +4,14 @@ description: 记录极路由 HiWiFi HC5761A（MT7628AN）从原厂固件直刷 O
 date: 2026-12-13
 categories: Devops
 tags: [openwrt, 极路由, HC5761A, 刷机]
+cover: /images/flash-openwrt-hiwifi-hc5761a/router-firmware-guide-thumb.jpg
 ---
 
-家里翻出来一台吃灰的极路由，翻过来一看型号，HC5761A，带 A 的。你知道刷机有时是会上瘾的，所以。不犹豫，继续刷。
+家里翻出来一台吃灰的极路由，翻过来一看型号，HC5761A，带 A 的。你要知道，刷机有时是会上瘾的，所以。不犹豫，继续刷。
 
 这个 A 很关键。我之前那台 HC5761 是 MT7620A，这台 A 是 MT7628AN，芯片不一样，固件不能混刷，刷错就是砖。之前写过一篇[极路由hc5761刷openwrt](https://wenzizone.com/202401/flash-openwrt-hiwifi-hc5761)，那是给不带 A 的。这篇是 A 的实战记录，2026 年 12 月 13 号上午刚刷完，过程里踩的坑都记下来了。
+
+![极路由 HC5761A 刷写 OpenWrt 流程图](/images/flash-openwrt-hiwifi-hc5761a/router-firmware-guide.png)
 
 ## 准备
 
@@ -182,7 +185,7 @@ uci commit dhcp; uci commit network
 
 原厂分区备份已经存在 Mac 上，留作以后恢复用。WireGuard 配置参考上一篇[16MB 闪存的老路由器，还能拿来做旁路由吗？](https://wenzizone.com/202612/hc5761-proton-bypass-router)，那篇讲的是 HC5761 上 Proton WireGuard 加智能分流的完整配置，这台 A 的思路一样。
 
-这里有个小Tips分享给大家。所有可以在UI[浏览器]中执行的操作都可以交给Mumu哟。
+<span style="color: #d32f2f;">这里有个小Tips分享给大家。所有可以在UI[浏览器]中执行的操作都可以交给Mumu哟。</span>
 
 ## 附录
 
