@@ -2,6 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
+    <loc>https://www.wenzizone.com/202612/flash-openwrt-hiwifi-hc5761a</loc>
+    
+    <lastmod>2026-12-30</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://www.wenzizone.com/202612/hc5761-proton-bypass-router</loc>
     
     <lastmod>2026-12-30</lastmod>
@@ -182,7 +191,7 @@
   </url>
   
   <url>
-    <loc>https://www.wenzizone.com/about/index.html</loc>
+    <loc>https://www.wenzizone.com/categories/index.html</loc>
     
     <lastmod>2026-07-21</lastmod>
     
@@ -191,7 +200,7 @@
   </url>
   
   <url>
-    <loc>https://www.wenzizone.com/categories/index.html</loc>
+    <loc>https://www.wenzizone.com/about/index.html</loc>
     
     <lastmod>2026-07-21</lastmod>
     
