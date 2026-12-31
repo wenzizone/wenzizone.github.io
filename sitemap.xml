@@ -2,6 +2,105 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
+    <loc>https://www.wenzizone.com/202312/install-game-with-dbi-on-mac</loc>
+    
+    <lastmod>2026-12-31</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://www.wenzizone.com/tags/index.html</loc>
+    
+    <lastmod>2026-12-31</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://www.wenzizone.com/202607/migrate-oke-flannel-to-cilium-with-argocd</loc>
+    
+    <lastmod>2026-12-31</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://www.wenzizone.com/202311/install-pyenv-on-mac</loc>
+    
+    <lastmod>2026-12-31</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://www.wenzizone.com/202505/build-multiple-platform-docker-image-on-mac-m2</loc>
+    
+    <lastmod>2026-12-31</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://www.wenzizone.com/202312/introduction-of-IaC</loc>
+    
+    <lastmod>2026-12-31</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://www.wenzizone.com/202311/manage-python-virtual-environment-with-pyenv-virtualenv</loc>
+    
+    <lastmod>2026-12-31</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://www.wenzizone.com/202402/use-external-dns-in-k8s</loc>
+    
+    <lastmod>2026-12-31</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://www.wenzizone.com/202607/terragrunt-what-and-why</loc>
+    
+    <lastmod>2026-12-31</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://www.wenzizone.com/202401/flash-openwrt-hiwifi-hc5761</loc>
+    
+    <lastmod>2026-12-31</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://www.wenzizone.com/202311/flash-hiwifi-hc5761-official-firmware</loc>
+    
+    <lastmod>2026-12-31</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://www.wenzizone.com/202612/flash-openwrt-hiwifi-hc5761a</loc>
     
     <lastmod>2026-12-30</lastmod>
@@ -56,79 +155,7 @@
   </url>
   
   <url>
-    <loc>https://www.wenzizone.com/202607/terragrunt-what-and-why</loc>
-    
-    <lastmod>2026-07-27</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://www.wenzizone.com/202401/flash-openwrt-hiwifi-hc5761</loc>
-    
-    <lastmod>2026-07-23</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://www.wenzizone.com/202311/flash-hiwifi-hc5761-official-firmware</loc>
-    
-    <lastmod>2026-07-23</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://www.wenzizone.com/202311/install-pyenv-on-mac</loc>
-    
-    <lastmod>2026-07-23</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://www.wenzizone.com/202312/introduction-of-IaC</loc>
-    
-    <lastmod>2026-07-23</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://www.wenzizone.com/202312/install-game-with-dbi-on-mac</loc>
-    
-    <lastmod>2026-07-23</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://www.wenzizone.com/202607/run-karpenter-on-oke-with-argocd</loc>
-    
-    <lastmod>2026-07-23</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://www.wenzizone.com/202607/migrate-oke-flannel-to-cilium-with-argocd</loc>
-    
-    <lastmod>2026-07-23</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://www.wenzizone.com/202402/use-external-dns-in-k8s</loc>
     
     <lastmod>2026-07-23</lastmod>
     
@@ -155,24 +182,6 @@
   </url>
   
   <url>
-    <loc>https://www.wenzizone.com/202311/manage-python-virtual-environment-with-pyenv-virtualenv</loc>
-    
-    <lastmod>2026-07-23</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://www.wenzizone.com/202505/build-multiple-platform-docker-image-on-mac-m2</loc>
-    
-    <lastmod>2026-07-23</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://www.wenzizone.com/202310/access-github-with-proxy</loc>
     
     <lastmod>2026-07-23</lastmod>
@@ -182,7 +191,7 @@
   </url>
   
   <url>
-    <loc>https://www.wenzizone.com/tags/index.html</loc>
+    <loc>https://www.wenzizone.com/categories/index.html</loc>
     
     <lastmod>2026-07-21</lastmod>
     
@@ -192,15 +201,6 @@
   
   <url>
     <loc>https://www.wenzizone.com/about/index.html</loc>
-    
-    <lastmod>2026-07-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://www.wenzizone.com/categories/index.html</loc>
     
     <lastmod>2026-07-21</lastmod>
     
