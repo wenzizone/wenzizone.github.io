@@ -3,7 +3,7 @@ title: 在 Kubernetes 中使用 External-DNS 管理域名
 date: 2024-2-06 20:47:23
 tags: [external-dns, dns, k8s, kubernetes]
 categories: Devops
-description: '介绍如何在 Kubernetes 集群中通过 Helm 安装并配置 External-DNS，实现 Service/Ingress 域名与 DNS 记录的自动同步。'
+description: '在 Kubernetes 集群中通过 Helm 安装 External-DNS，让 Service 和 Ingress 对应的域名随集群资源变化自动同步。文章从组件的作用讲起，依次介绍 Helm 安装、External-DNS 配置、创建 Ingress，以及如何查看同步后的 DNS 记录。适合正在搭建应用入口，想用一份实际配置验证域名解析是否生效的读者。'
 ---
 
 ## 简介

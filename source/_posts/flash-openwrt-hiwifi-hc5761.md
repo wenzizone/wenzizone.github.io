@@ -3,7 +3,7 @@ title: 极路由hc5761刷openwrt
 date: 2024-01-20 14:00:00
 tags: [openwrt, 极路由, hc5761]
 categories: Devops
-description: '手把手教程：在 MacOS 下给极路由 HiWiFi HC5761 刷入 OpenWrt 固件，包含 root 路由器、开启 SSH、bread 模式刷机的完整步骤。'
+description: '以搭载 MT7620A 的极路由 HiWiFi HC5761 为例，记录使用 MacBook 和 macOS Ventura 刷入 OpenWrt 的过程。文章先列出实测用的原厂固件版本和操作环境，再梳理刷机的阶段，并说明如何在管理页面核对设备型号与固件版本。可与同系列的原厂固件恢复篇对照，先确认手头设备的型号和当前系统。'
 ---
 本篇进入主题，将按照以下步骤把极路由HC5761刷成opentwrt系统。如果你的极路由还没有刷回官方原厂固件，需要先完成上一篇：[极路由hc5761刷openwrt 之 刷原厂固件](https://www.wenzizone.com/202311/flash-hiwifi-hc5761-official-firmware)。
 1. root路由器，开启SSH

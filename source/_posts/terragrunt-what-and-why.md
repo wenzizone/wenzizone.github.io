@@ -4,7 +4,7 @@ date: 2026-07-27 13:43:27
 tags: [terragrunt, terraform, iac]
 categories: Devops
 cover: /images/terragrunt/terragrunt-what-and-why.png
-description: '面向 Terragrunt 新手的入门篇：讲清楚它解决的具体问题、module/unit/stack 三个核心术语，并动手跑一个不需要云账号的最小例子。'
+description: '从一个最小示例入门 Terragrunt，了解它如何在多个 Terraform 配置之间复用公共设置。文章先解释 Terragrunt 解决的问题，再区分 module、unit 和 stack，接着演示安装工具、准备示例目录和运行常用命令。适合已经使用 Terraform，想把多环境配置组织起来、又希望先在本地跑通完整流程的读者。'
 ---
 
 这是一个 Terragrunt 系列的第一篇。后面两篇会照着 Gruntwork 官方的两个示例仓库，讲 Infrastructure-Catalog（可复用模式怎么组织、怎么版本化）和 Infrastructure-Live + Stacks（account/region 分层、自动依赖解析）这些进阶话题；最后一篇回到我们自己维护的 OCI OKE 集群 Terraform 仓库，看这些模式实际落地能用上几分。但在那之前，先花一篇讲清楚 Terragrunt 到底是什么、解决什么问题——这样后面每一篇里的设计选择，才有地方"挂"。

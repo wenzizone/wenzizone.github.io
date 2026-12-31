@@ -3,7 +3,7 @@ title: 在mac上使用DBI安装游戏
 date: 2023-12-05 20:47:23
 tags: [switch, mac, dbi]
 categories: ["游戏","switch"]
-description: '介绍在 Mac 上不装虚拟机，通过安卓传输助手或 Commander One Pro 连接 DBI，给 Nintendo Switch 安装游戏的具体操作步骤。'
+description: '在 Mac 上通过 USB 连接 Nintendo Switch，用 DBI 从电脑传输并安装游戏文件。文章对比安卓传输助手和 Commander One Pro 两种方案，分别说明如何在 DBI 中进入 MTP 模式、在 Mac 上打开设备，以及把游戏文件拖到对应的位置。方便按手头的工具选择操作方式。'
 ---
 博主因为工作的缘故，已经使用mac电脑7~8年了。要说有些工具，确实有windows会方便不少。但并不代表mac就做不了。
 就比如给Switch安装游戏来说。mac依然可以胜任  
